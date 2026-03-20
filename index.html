@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SERAH. — Kitchen & Home Shop | Lusaka, Zambia</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* =====================================================
+   ROOT VARIABLES
+===================================================== */
+:root{
+  --gold:#E8B800;--gold-dark:#c9a000;--gold-light:#ffd740;
+  --black:#111;--dark:#1a1a1a;--white:#fff;
+  --gray:#f5f5f5;--gray2:#ececec;--gray3:#ddd;
+  --text:#333;--muted:#777;--light:#fafafa;
+  --red:#e63946;--green:#25D366;--airtel:#E40000;--mtn:#FFCC00;
+  --nav-h:64px;--top-h:38px;
+  --ease:cubic-bezier(.77,0,.18,1);
+  --shadow:0 8px 32px rgba(0,0,0,.10);
+  --radius:8px;
+}
+/* =====================================================
+   RESET
+===================================================== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Lato',sans-serif;background:#fff;color:var(--text);overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;}
+input{font-family:inherit;outline:none;border:none;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* =====================================================
+   PRELOADER
+===================================================== */
+#preloader{
+  position:fixed;inset:0;background:#fff;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .6s var(--ease),visibility .6s;
+}
+#preloader.hidden{opacity:0;visibility:hidden;}
+.pre-logo{
+  font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;
+  color:var(--black);letter-spacing:-2px;
+}
+.pre-logo span{color:var(--gold);}
+.pre-bar{
+  width:120px;height:3px;background:var(--gray2);border-radius:2px;margin-top:20px;overflow:hidden;
+}
+.pre-fill{
+  height:100%;background:var(--gold);border-radius:2px;
+  animation:preload 2s var(--ease) forwards;
+}
+@keyframes preload{from{width:0}to{width:100%}}
+
+/* =====================================================
+   CUSTOM CURSOR
+===================================================== */
+#cursor-dot{
+  width:8px;height:8px;background:var(--gold);border-radius:50%;
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9000;
+  transition:transform .1s;transform:translate(-50%,-50%);
+}
+#cursor-ring{
+  width:36px;height:36px;border:2px solid var(--gold);border-radius:50%;
+  position:fixed;top:0;left:0;pointer-events:none;z-index:8999;
+  transition:transform .12s var(--ease),width .2s,height .2s,opacity .2s;
+  transform:translate(-50%,-50%);opacity:.6;
+}
+body.cursor-expand #cursor-ring{width:52px;height:52px;opacity:.4;}
+@media(max-width:768px){#cursor-dot,#cursor-ring{display:none;}}
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+.topbar{
+  background:var(--black);height:var(--top-h);
+  display:flex;align-items:center;padding:0 5%;
+  justify-content:space-between;overflow:hidden;
+}
+.topbar-greeting{
+  color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:1px;
+  min-width:220px;transition:opacity .4s;
+}
+.topbar-center{
+  color:#888;font-size:.75rem;letter-spacing:.5px;
+  display:flex;align-items:center;gap:6px;
+}
+.topbar-right{display:flex;gap:16px;align-items:center;}
+.topbar-right a{color:#aaa;font-size:.75rem;transition:color .2s;}
+.topbar-right a:hover{color:var(--gold);}
+.topbar-sep{color:#333;}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+nav{
+  position:sticky;top:0;z-index:500;background:#fff;
+  border-bottom:1px solid #eee;
+  display:flex;align-items:center;padding:0 5%;
+  height:var(--nav-h);gap:28px;
+  transition:height .3s var(--ease),box-shadow .3s;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+nav.scrolled{height:52px;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+.nav-logo{
+  font-family:'Barlow Condensed',sans-serif;font-size:2rem;
+  font-weight:900;color:var(--black);letter-spacing:-1px;flex-shrink:0;
+}
+.nav-logo span{color:var(--gold);}
+.nav-menu{display:flex;gap:2px;flex:1;}
+.nav-menu>li{position:relative;}
+.nav-menu>li>a{
+  font-size:.8rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:8px 12px;display:flex;align-items:center;gap:3px;color:var(--black);
+  transition:color .2s;border-radius:4px;white-space:nowrap;
+}
+.nav-menu>li>a:hover,.nav-menu>li>a.active{color:var(--gold);}
+.nav-arr{font-size:.55rem;}
+.dropdown{
+  position:absolute;top:calc(100% + 10px);left:0;
+  background:#fff;border:1px solid #eee;border-radius:var(--radius);
+  min-width:190px;padding:8px 0;
+  box-shadow:0 12px 40px rgba(0,0,0,.12);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:all .25s var(--ease);z-index:200;
+}
+.nav-menu>li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.dropdown a{
+  display:block;padding:9px 18px;font-size:.82rem;color:var(--text);
+  transition:all .15s;border-left:2px solid transparent;
+}
+.dropdown a:hover{color:var(--gold);background:var(--gray);border-left-color:var(--gold);padding-left:22px;}
+/* Search bar */
+.nav-search{
+  display:flex;align-items:center;background:var(--gray);
+  border-radius:50px;padding:6px 14px;gap:8px;
+  border:1px solid transparent;transition:border .2s,background .2s;max-width:220px;
+}
+.nav-search:focus-within{background:#fff;border-color:var(--gold);}
+.nav-search input{background:transparent;font-size:.82rem;color:var(--black);width:140px;}
+.nav-search input::placeholder{color:#aaa;}
+.nav-search-icon{color:#aaa;font-size:.9rem;flex-shrink:0;}
+.nav-icons{display:flex;align-items:center;gap:14px;margin-left:auto;}
+.nav-icon-btn{
+  position:relative;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;transition:background .2s;font-size:1.05rem;cursor:pointer;
+}
+.nav-icon-btn:hover{background:var(--gray);}
+.nav-badge{
+  position:absolute;top:-2px;right:-2px;
+  background:var(--gold);color:var(--black);
+  font-size:.55rem;font-weight:900;
+  width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  animation:badgePop .3s var(--ease);
+}
+@keyframes badgePop{0%{transform:scale(0)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.nav-wa-btn{
+  background:var(--green);color:#fff;padding:8px 18px;border-radius:50px;
+  font-size:.78rem;font-weight:700;letter-spacing:.5px;
+  display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap;
+}
+.nav-wa-btn:hover{background:#1da851;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--black);transition:all .3s;}
+
+/* =====================================================
+   PROOF TICKER
+===================================================== */
+.proof-ticker{
+  background:var(--black);padding:9px 0;overflow:hidden;
+  border-top:1px solid #222;
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 35s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 40px;font-size:.75rem;color:#aaa;
+}
+.ticker-item::before{content:'✓';color:var(--green);font-weight:700;}
+.ticker-dot{color:#333;margin:0 4px;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =====================================================
+   HERO SLIDER
+===================================================== */
+.hero{position:relative;overflow:hidden;background:var(--gray);}
+.slides-wrap{display:flex;transition:transform .7s var(--ease);}
+.slide{
+  min-width:100%;min-height:520px;
+  display:flex;align-items:center;
+  padding:80px 8% 80px 6%;
+  position:relative;overflow:hidden;
+}
+.slide-1{background:linear-gradient(120deg,#f2f2f2 45%,#e8e8e8 100%);}
+.slide-2{background:linear-gradient(120deg,#fff9e6 45%,#fff3cc 100%);}
+.slide-3{background:linear-gradient(120deg,#f0f4f8 45%,#e6eef5 100%);}
+.slide-content{max-width:52%;z-index:2;position:relative;}
+.slide-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,184,0,.15);border:1px solid rgba(232,184,0,.5);
+  color:#987a00;font-size:.7rem;font-weight:800;letter-spacing:2.5px;
+  text-transform:uppercase;padding:5px 14px;border-radius:50px;
+  margin-bottom:18px;
+}
+.slide-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.slide h1{
+  font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.6rem,5.5vw,4.4rem);
+  font-weight:900;line-height:1.02;color:var(--black);text-transform:uppercase;
+}
+.slide h1 em{color:var(--gold);font-style:normal;}
+.slide-sub{
+  font-size:.92rem;color:var(--muted);margin:12px 0 26px;
+  line-height:1.65;max-width:400px;
+}
+.slide-sale{
+  display:inline-block;background:var(--gold);color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;
+  padding:5px 16px;border-radius:4px;margin-bottom:22px;letter-spacing:1px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--black);color:#fff;
+  padding:13px 30px;border-radius:var(--radius);
+  font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  transition:all .2s;border:2px solid var(--black);
+  display:inline-flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.15);
+  transform:translateX(-100%);transition:transform .3s;
+}
+.btn-primary:hover::after{transform:translateX(0);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2);}
+.btn-outline{
+  background:transparent;color:var(--black);
+  padding:13px 30px;border-radius:var(--radius);
+  font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  border:2px solid var(--black);transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:var(--black);color:#fff;transform:translateY(-2px);}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  padding:13px 30px;border-radius:var(--radius);
+  font-weight:800;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  border:2px solid var(--gold);transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,184,0,.4);}
+.slide-img{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:min(460px,44vw);object-fit:contain;
+  filter:drop-shadow(0 24px 48px rgba(0,0,0,.14));z-index:1;
+  animation:floatImg 4s ease-in-out infinite;
+}
+@keyframes floatImg{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:#fff;border:1px solid var(--gray3);
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:10;font-size:1.1rem;
+  transition:all .2s;box-shadow:var(--shadow);
+}
+.hero-arrow:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-50%) scale(1.05);}
+.hero-prev{left:18px;}
+.hero-next{right:18px;}
+.hero-dots{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:10;
+}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;background:#ccc;cursor:pointer;
+  transition:all .3s;
+}
+.hero-dot.active{background:var(--gold);width:26px;border-radius:4px;}
+
+/* =====================================================
+   PROMO BANNERS (3-col)
+===================================================== */
+.banners{padding:28px 5%;background:#fff;}
+.banners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.bnr{
+  border-radius:var(--radius);overflow:hidden;position:relative;
+  min-height:210px;cursor:pointer;transition:transform .3s var(--ease);
+}
+.bnr:hover{transform:translateY(-5px);}
+.bnr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease);}
+.bnr:hover img{transform:scale(1.05);}
+.bnr-body{
+  position:relative;z-index:2;padding:24px 22px;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.bnr-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 60%);}
+.bnr-label{font-size:.68rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:4px;}
+.bnr-title{font-family:'Barlow Condensed',sans-serif;font-size:1.65rem;font-weight:900;color:#fff;line-height:1.1;}
+.bnr-sub{font-size:.78rem;color:rgba(255,255,255,.8);margin-top:3px;}
+.bnr-link{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:10px;font-size:.75rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;
+  transition:border-color .2s;width:fit-content;
+}
+.bnr-link:hover{border-color:#fff;}
+/* Yellow banner special */
+.bnr-yellow{background:var(--gold);}
+.bnr-yellow .bnr-body{justify-content:center;}
+.bnr-yellow .bnr-overlay{display:none;}
+.bnr-yellow .bnr-title{color:var(--black);}
+.bnr-yellow .bnr-label{color:rgba(0,0,0,.55);}
+.bnr-yellow .bnr-link{color:var(--black);border-color:rgba(0,0,0,.3);}
+.bnr-script{font-family:'Barlow',sans-serif;font-style:italic;font-size:1.6rem;font-weight:700;color:var(--black);}
+.bnr-big-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:var(--black);line-height:1;}
+
+/* =====================================================
+   TRUST BAR
+===================================================== */
+.trust{background:var(--gray);border-top:1px solid #eee;border-bottom:1px solid #eee;padding:22px 5%;}
+.trust-inner{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:20px;}
+.trust-item{display:flex;align-items:center;gap:14px;}
+.trust-icon{font-size:1.8rem;}
+.trust-title{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:var(--black);}
+.trust-sub{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.trust-sep{width:1px;height:44px;background:var(--gray3);}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+.sec{padding:64px 5%;}
+.sec-alt{background:var(--gray);}
+.sec-head{text-align:center;margin-bottom:44px;}
+.sec-head h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:900;
+  text-transform:uppercase;color:var(--black);letter-spacing:-.5px;
+}
+.sec-head .gold-line{
+  width:0;height:3px;background:var(--gold);
+  margin:12px auto 10px;border-radius:2px;
+  transition:width 1s var(--ease);
+}
+.sec-head.visible .gold-line{width:54px;}
+.sec-head p{color:var(--muted);font-size:.9rem;margin-top:8px;}
+
+/* =====================================================
+   CATEGORY CIRCLES
+===================================================== */
+.cats{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;}
+.cat-item{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  cursor:pointer;min-width:88px;text-decoration:none;
+}
+.cat-ring{
+  width:84px;height:84px;border-radius:50%;
+  border:2px solid var(--gray3);
+  background:var(--gray);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  transition:all .25s var(--ease);position:relative;
+}
+.cat-ring::after{
+  content:'';position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid var(--gold);opacity:0;transition:opacity .25s;
+}
+.cat-item:hover .cat-ring{transform:scale(1.08);background:#fff;}
+.cat-item:hover .cat-ring::after{opacity:1;}
+.cat-name{font-size:.75rem;font-weight:700;color:var(--text);text-align:center;letter-spacing:.3px;}
+.cat-count{font-size:.65rem;color:var(--muted);}
+
+/* =====================================================
+   TAB SYSTEM
+===================================================== */
+.tab-bar{
+  display:flex;justify-content:center;gap:0;
+  border-bottom:2px solid #eee;margin-bottom:44px;
+}
+.tab-btn{
+  font-size:.85rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:11px 26px;cursor:pointer;color:#aaa;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all .2s;background:transparent;border-top:none;border-left:none;border-right:none;
+}
+.tab-btn.on,.tab-btn:hover{color:var(--black);border-bottom-color:var(--gold);}
+.panel{display:none;}
+.panel.on{display:grid;}
+
+/* =====================================================
+   PRODUCT GRID
+===================================================== */
+.prod-grid{grid-template-columns:repeat(4,1fr);gap:22px;}
+.prod-card{
+  background:#fff;border:1px solid #eee;border-radius:var(--radius);
+  overflow:hidden;transition:all .3s var(--ease);
+  position:relative;cursor:pointer;
+}
+.prod-card:hover{
+  box-shadow:0 16px 48px rgba(0,0,0,.12);
+  transform:translateY(-5px) rotateX(1deg);
+  border-color:var(--gray3);
+}
+.prod-img-wrap{
+  position:relative;background:var(--gray);
+  aspect-ratio:1;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.prod-img-wrap img{
+  width:80%;height:80%;object-fit:contain;
+  transition:transform .4s var(--ease);
+}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.1);}
+.prod-flag{
+  position:absolute;top:10px;left:10px;
+  font-size:.62rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:4px;z-index:2;
+}
+.flag-hot{background:var(--red);color:#fff;animation:pulse-badge 2s infinite;}
+.flag-new{background:#2dc653;color:#fff;}
+.flag-sale{background:var(--gold);color:var(--black);}
+@keyframes pulse-badge{0%,100%{opacity:1}50%{opacity:.75}}
+.prod-actions{
+  position:absolute;top:10px;right:10px;
+  display:flex;flex-direction:column;gap:6px;
+  opacity:0;transform:translateX(10px);
+  transition:all .25s var(--ease);z-index:3;
+}
+.prod-card:hover .prod-actions{opacity:1;transform:translateX(0);}
+.prod-act{
+  width:34px;height:34px;border-radius:50%;background:#fff;
+  border:1px solid #eee;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;cursor:pointer;transition:all .2s;
+}
+.prod-act:hover{background:var(--gold);border-color:var(--gold);}
+.prod-view-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,0);color:#fff;
+  padding:10px;text-align:center;font-size:.75rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;
+  opacity:0;transform:translateY(100%);transition:all .25s var(--ease);
+  display:flex;align-items:center;justify-content:center;gap:7px;z-index:3;
+}
+.prod-card:hover .prod-view-bar{
+  opacity:1;transform:translateY(0);
+  background:var(--black);
+}
+.prod-view-bar:hover{background:var(--gold)!important;color:var(--black)!important;}
+.prod-viewers{
+  position:absolute;bottom:46px;left:0;right:0;
+  text-align:center;font-size:.68rem;color:rgba(255,255,255,.9);
+  opacity:0;transform:translateY(4px);
+  transition:all .25s .05s var(--ease);
+  background:rgba(0,0,0,.5);padding:4px;
+}
+.prod-card:hover .prod-viewers{opacity:1;transform:translateY(0);}
+/* Stock badge */
+.prod-stock{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  background:var(--red);color:#fff;font-size:.62rem;font-weight:800;
+  padding:3px 10px;border-radius:50px;white-space:nowrap;z-index:4;
+  animation:stockPulse 1.5s infinite;
+}
+@keyframes stockPulse{0%,100%{opacity:1}50%{opacity:.7}}
+.prod-info{padding:16px;}
+.prod-stars{color:var(--gold);font-size:.78rem;letter-spacing:2px;margin-bottom:5px;}
+.prod-stars span{color:#ccc;font-size:.7rem;margin-left:4px;}
+.prod-name{font-size:.88rem;font-weight:700;color:var(--black);margin-bottom:8px;line-height:1.4;}
+.prod-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.price-now{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;
+  font-weight:900;color:var(--black);
+  position:relative;
+}
+.price-now::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(232,184,0,.6),transparent);
+  transform:translateX(-100%);transition:transform .4s;
+}
+.prod-card:hover .price-now::after{transform:translateX(100%);}
+.price-old{font-size:.78rem;color:#bbb;text-decoration:line-through;}
+.prod-wishlist{
+  background:none;border:none;font-size:1.1rem;cursor:pointer;
+  padding:0;margin-left:auto;transition:transform .2s;
+  flex-shrink:0;
+}
+.prod-wishlist:hover{transform:scale(1.2);}
+.prod-wishlist.liked{animation:heartPop .3s var(--ease);}
+@keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+.prod-wa{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--green);color:#fff;
+  padding:9px;border-radius:0 0 var(--radius) var(--radius);
+  font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  transition:all .2s;text-decoration:none;
+  opacity:0;max-height:0;overflow:hidden;
+  transition:opacity .25s,max-height .25s,padding .25s;
+}
+.prod-card:hover .prod-wa{opacity:1;max-height:44px;}
+.prod-wa:hover{background:#1da851;}
+
+/* =====================================================
+   PROMO FULL BANNER
+===================================================== */
+.promo-banner{
+  background:linear-gradient(135deg,#f0f0f0 0%,#e8e8e8 100%);
+  padding:64px 6%;
+  display:flex;align-items:center;
+  min-height:380px;position:relative;overflow:hidden;
+}
+.promo-left{max-width:50%;z-index:2;position:relative;}
+.promo-tag{font-size:.7rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.promo-pct{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(4rem,11vw,8.5rem);font-weight:900;line-height:.88;
+  color:var(--black);text-transform:uppercase;
+}
+.promo-pct em{color:var(--gold);font-style:normal;}
+.promo-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;
+  color:var(--black);text-transform:uppercase;margin-top:8px;
+}
+.promo-sub{color:var(--muted);font-size:.9rem;margin-top:10px;margin-bottom:26px;max-width:400px;}
+.promo-img{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:min(440px,42vw);object-fit:contain;z-index:1;
+  filter:drop-shadow(0 20px 48px rgba(0,0,0,.15));
+}
+.countdown{display:flex;gap:14px;margin-top:20px;}
+.cd-box{
+  background:#fff;border:1px solid var(--gray3);border-radius:var(--radius);
+  padding:10px 18px;text-align:center;min-width:60px;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.cd-num{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;color:var(--black);line-height:1;}
+.cd-lbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+/* =====================================================
+   MINI PROMOS
+===================================================== */
+.mini-promos{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;padding:0 5% 48px;
+}
+.mini-p{
+  background:var(--gray);border-radius:var(--radius);
+  padding:28px 22px;display:flex;align-items:center;gap:16px;
+  transition:all .25s var(--ease);cursor:pointer;
+  border:1px solid transparent;
+}
+.mini-p:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:var(--gold);}
+.mini-icon{font-size:2.4rem;flex-shrink:0;}
+.mini-label{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.mini-title{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--black);text-transform:uppercase;}
+.mini-sub{font-size:.75rem;color:var(--muted);margin-top:2px;}
+
+/* =====================================================
+   ZAMBIAN DELIVERY ZONES
+===================================================== */
+.zones-sec{background:var(--black);padding:64px 5%;color:#fff;}
+.zones-sec .sec-head h2{color:#fff;}
+.zones-sec .sec-head p{color:#888;}
+.zones-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px;}
+.zone-card{
+  border-radius:var(--radius);padding:24px 20px;text-align:center;
+  border:1px solid rgba(255,255,255,.1);transition:all .25s;cursor:pointer;
+}
+.zone-card:hover{transform:translateY(-4px);}
+.zone-free{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.3);}
+.zone-30{background:rgba(232,184,0,.12);border-color:rgba(232,184,0,.3);}
+.zone-50{background:rgba(255,140,0,.12);border-color:rgba(255,140,0,.3);}
+.zone-call{background:rgba(230,57,70,.12);border-color:rgba(230,57,70,.3);}
+.zone-dot{
+  width:16px;height:16px;border-radius:50%;margin:0 auto 12px;
+}
+.zone-free .zone-dot{background:var(--green);}
+.zone-30 .zone-dot{background:var(--gold);}
+.zone-50 .zone-dot{background:#ff8c00;}
+.zone-call .zone-dot{background:var(--red);}
+.zone-price{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;margin-bottom:6px;}
+.zone-free .zone-price{color:var(--green);}
+.zone-30 .zone-price{color:var(--gold);}
+.zone-50 .zone-price{color:#ff8c00;}
+.zone-call .zone-price{color:var(--red);}
+.zone-areas{font-size:.75rem;color:#888;line-height:1.6;}
+
+/* =====================================================
+   MOBILE MONEY SECTION
+===================================================== */
+.momo-sec{padding:64px 5%;background:var(--gray);}
+.momo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:700px;margin:0 auto;}
+.momo-card{
+  border-radius:var(--radius);padding:28px 24px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  transition:all .25s;cursor:pointer;
+}
+.momo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.momo-airtel{background:#E40000;color:#fff;}
+.momo-mtn{background:#FFCC00;color:#111;}
+.momo-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:-1px;}
+.momo-num{font-size:1.1rem;font-weight:700;letter-spacing:1px;}
+.momo-sub{font-size:.78rem;opacity:.8;}
+.momo-btn{
+  padding:9px 22px;border-radius:50px;font-weight:800;font-size:.78rem;
+  letter-spacing:1px;text-transform:uppercase;margin-top:4px;transition:all .2s;
+  border:2px solid;cursor:pointer;
+}
+.momo-airtel .momo-btn{border-color:#fff;color:#fff;background:transparent;}
+.momo-airtel .momo-btn:hover{background:#fff;color:var(--airtel);}
+.momo-mtn .momo-btn{border-color:#111;color:#111;background:transparent;}
+.momo-mtn .momo-btn:hover{background:#111;color:var(--mtn);}
+
+/* =====================================================
+   STATS COUNTER
+===================================================== */
+.stats-sec{padding:64px 5%;background:var(--black);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+.stat-item{padding:32px 20px;}
+.stat-num{
+  font-family:'Barlow Condensed',sans-serif;font-size:3.2rem;font-weight:900;
+  color:var(--gold);line-height:1;
+}
+.stat-label{color:#888;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;margin-top:6px;}
+.stat-divider{width:32px;height:2px;background:var(--gold);margin:12px auto 0;opacity:.4;}
+
+/* =====================================================
+   HOW TO ORDER
+===================================================== */
+.how-sec{padding:64px 5%;background:#fff;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative;}
+.steps::before{
+  content:'';position:absolute;top:40px;left:16%;right:16%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  z-index:0;
+}
+.step{text-align:center;position:relative;z-index:1;}
+.step-num{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--gold);color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  box-shadow:0 0 0 8px rgba(232,184,0,.12);
+  transition:all .3s;
+}
+.step:hover .step-num{transform:scale(1.1);box-shadow:0 0 0 12px rgba(232,184,0,.15);}
+.step-icon{font-size:1.8rem;margin-bottom:6px;}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;text-transform:uppercase;color:var(--black);margin-bottom:8px;}
+.step-text{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* =====================================================
+   TESTIMONIALS
+===================================================== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.testi-card{
+  background:#fff;border:1px solid #eee;border-radius:var(--radius);
+  padding:26px;transition:all .25s;
+  backdrop-filter:blur(4px);
+}
+.testi-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.09);transform:translateY(-3px);}
+.testi-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:12px;}
+.testi-text{font-size:.85rem;color:var(--text);line-height:1.75;font-style:italic;margin-bottom:18px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-ava{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold);color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.testi-name{font-weight:800;font-size:.84rem;color:var(--black);}
+.testi-loc{font-size:.72rem;color:var(--muted);margin-top:1px;}
+
+/* =====================================================
+   SERAH'S PICK
+===================================================== */
+.pick-sec{padding:64px 5%;background:var(--black);}
+.pick-card{
+  max-width:700px;margin:0 auto;
+  border:2px solid var(--gold);border-radius:12px;
+  overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
+  position:relative;animation:goldBorder 3s infinite;
+}
+@keyframes goldBorder{
+  0%,100%{box-shadow:0 0 20px rgba(232,184,0,.3)}
+  50%{box-shadow:0 0 50px rgba(232,184,0,.7),0 0 80px rgba(232,184,0,.3)}
+}
+.pick-img{background:#1a1a1a;display:flex;align-items:center;justify-content:center;min-height:260px;}
+.pick-img img{width:80%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(232,184,0,.3));}
+.pick-body{background:#1a1a1a;padding:32px;display:flex;flex-direction:column;justify-content:center;}
+.pick-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,184,0,.15);border:1px solid rgba(232,184,0,.4);
+  color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;padding:5px 12px;border-radius:50px;
+  margin-bottom:14px;width:fit-content;
+}
+.pick-name{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:8px;}
+.pick-note{font-size:.82rem;color:#888;line-height:1.7;font-style:italic;margin-bottom:16px;}
+.pick-price{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:var(--gold);margin-bottom:18px;}
+
+/* =====================================================
+   NEWSLETTER
+===================================================== */
+.news-sec{
+  background:linear-gradient(135deg,var(--black) 0%,#2a1f00 50%,var(--black) 100%);
+  padding:64px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:28px;
+}
+.news-text h2{
+  font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;
+  text-transform:uppercase;color:#fff;
+}
+.news-text p{color:#888;font-size:.88rem;margin-top:6px;}
+.news-form{display:flex;max-width:460px;width:100%;}
+.news-input{
+  flex:1;padding:14px 18px;border-radius:var(--radius) 0 0 var(--radius);
+  font-size:.85rem;background:#1a1a1a;border:1px solid #333;
+  border-right:none;color:#fff;
+}
+.news-input::placeholder{color:#555;}
+.news-input:focus{border-color:var(--gold);}
+.news-btn{
+  background:var(--gold);color:var(--black);
+  padding:14px 24px;border-radius:0 var(--radius) var(--radius) 0;
+  font-weight:900;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;
+  transition:background .2s;white-space:nowrap;
+}
+.news-btn:hover{background:var(--gold-dark);}
+
+/* =====================================================
+   SOCIAL STRIP
+===================================================== */
+.social-sec{padding:64px 5%;text-align:center;}
+.social-sec h2{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:900;text-transform:uppercase;margin-bottom:6px;}
+.social-sec p{color:var(--muted);font-size:.88rem;margin-bottom:28px;}
+.insta-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.insta-cell{
+  aspect-ratio:1;overflow:hidden;border-radius:6px;
+  background:var(--gray);position:relative;cursor:pointer;
+}
+.insta-cell img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease);}
+.insta-cell:hover img{transform:scale(1.1);}
+.insta-ov{
+  position:absolute;inset:0;background:rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.3rem;opacity:0;transition:opacity .25s;
+}
+.insta-cell:hover .insta-ov{opacity:1;}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{background:#0f0f0f;padding:56px 5% 0;}
+.ft-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;
+  gap:44px;padding-bottom:48px;border-bottom:1px solid #1e1e1e;
+}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:14px;}
+.ft-logo span{color:var(--gold);}
+.ft-desc{font-size:.82rem;color:#555;line-height:1.8;max-width:260px;}
+.ft-socials{display:flex;gap:9px;margin-top:20px;}
+.ft-soc{
+  width:36px;height:36px;border-radius:8px;background:#1a1a1a;
+  border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;color:#666;transition:all .2s;cursor:pointer;text-decoration:none;
+}
+.ft-soc:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.ft-col h4{
+  color:#fff;font-size:.8rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;
+}
+.ft-col ul{display:flex;flex-direction:column;gap:10px;}
+.ft-col ul a{color:#555;font-size:.82rem;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.ft-col ul a:hover{color:var(--gold);padding-left:4px;}
+.ft-contact-row{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;}
+.ft-ci{color:var(--gold);font-size:.85rem;flex-shrink:0;margin-top:1px;}
+.ft-ct{font-size:.82rem;color:#555;line-height:1.5;}
+.ft-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;border-top:1px solid #1e1e1e;flex-wrap:wrap;gap:14px;
+}
+.ft-copy{font-size:.75rem;color:#444;}
+.ft-pays{display:flex;gap:8px;align-items:center;}
+.ft-pay{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  border-radius:4px;padding:5px 11px;
+  font-size:.62rem;font-weight:800;color:#666;letter-spacing:1px;
+}
+
+/* =====================================================
+   QUICK ORDER PANEL
+===================================================== */
+.qo-tab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);
+  background:var(--gold);color:var(--black);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  padding:18px 10px;font-size:.75rem;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;border-radius:var(--radius) 0 0 var(--radius);
+  z-index:900;transition:all .2s;
+  box-shadow:-4px 0 16px rgba(0,0,0,.15);
+}
+.qo-tab:hover{background:var(--gold-dark);padding-right:14px;}
+.qo-panel{
+  position:fixed;right:-340px;top:50%;transform:translateY(-50%);
+  width:320px;background:#fff;border-radius:var(--radius) 0 0 var(--radius);
+  box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:899;
+  transition:right .4s var(--ease);padding:28px 24px;
+}
+.qo-panel.open{right:0;}
+.qo-panel h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;text-transform:uppercase;margin-bottom:6px;}
+.qo-panel p{font-size:.8rem;color:var(--muted);margin-bottom:18px;}
+.qo-input{
+  width:100%;padding:12px 14px;border:1px solid var(--gray3);border-radius:var(--radius);
+  font-size:.88rem;margin-bottom:12px;transition:border .2s;
+}
+.qo-input:focus{border-color:var(--gold);}
+.qo-close{
+  position:absolute;top:12px;right:14px;font-size:1.2rem;cursor:pointer;color:#aaa;
+  transition:color .2s;background:none;border:none;
+}
+.qo-close:hover{color:var(--black);}
+.qo-or{text-align:center;font-size:.75rem;color:var(--muted);margin:10px 0;}
+.qo-call{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:.82rem;font-weight:700;color:var(--black);
+}
+.qo-call a{color:var(--gold-dark);font-weight:800;}
+
+/* =====================================================
+   CART DRAWER
+===================================================== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;
+  opacity:0;visibility:hidden;transition:all .3s;
+}
+.cart-overlay.open{opacity:1;visibility:visible;}
+.cart-drawer{
+  position:fixed;right:-420px;top:0;bottom:0;width:400px;
+  background:#fff;z-index:801;
+  transition:right .4s var(--ease);
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(0,0,0,.15);
+}
+.cart-drawer.open{right:0;}
+.cart-head{
+  padding:20px 24px;border-bottom:1px solid #eee;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-head h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;text-transform:uppercase;}
+.cart-close{font-size:1.3rem;cursor:pointer;background:none;border:none;color:#aaa;transition:color .2s;}
+.cart-close:hover{color:var(--black);}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px;}
+.cart-empty{text-align:center;padding:48px 24px;color:var(--muted);}
+.cart-empty-icon{font-size:3rem;margin-bottom:12px;}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f0f0f0;align-items:center;}
+.cart-item-img{width:60px;height:60px;background:var(--gray);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.cart-item-name{font-size:.85rem;font-weight:700;color:var(--black);margin-bottom:4px;}
+.cart-item-price{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:900;color:var(--black);}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-btn{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--gray3);
+  background:var(--gray);font-size:.9rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.qty-btn:hover{background:var(--gold);border-color:var(--gold);}
+.qty-num{font-size:.85rem;font-weight:700;min-width:20px;text-align:center;}
+.cart-item-del{margin-left:auto;color:#ccc;cursor:pointer;font-size:.9rem;transition:color .2s;}
+.cart-item-del:hover{color:var(--red);}
+.cart-foot{
+  padding:20px 24px;border-top:1px solid #eee;
+  background:var(--gray);
+}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.cart-total-label{font-weight:700;font-size:.9rem;}
+.cart-total-amount{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;color:var(--black);}
+
+/* =====================================================
+   QUICK VIEW MODAL
+===================================================== */
+.qv-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:700;
+  opacity:0;visibility:hidden;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.qv-overlay.open{opacity:1;visibility:visible;}
+.qv-modal{
+  background:#fff;border-radius:12px;max-width:680px;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+  transform:scale(.9);transition:transform .3s var(--ease);
+  box-shadow:0 24px 80px rgba(0,0,0,.3);
+}
+.qv-overlay.open .qv-modal{transform:scale(1);}
+.qv-img{background:var(--gray);display:flex;align-items:center;justify-content:center;min-height:320px;}
+.qv-img img{width:75%;object-fit:contain;}
+.qv-body{padding:36px 32px;}
+.qv-close{
+  position:absolute;top:14px;right:18px;
+  font-size:1.4rem;cursor:pointer;color:#aaa;background:none;border:none;
+  transition:color .2s;z-index:10;
+}
+.qv-close:hover{color:var(--black);}
+.qv-name{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;color:var(--black);margin-bottom:8px;}
+.qv-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:12px;}
+.qv-price{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:var(--black);margin-bottom:6px;}
+.qv-price-old{font-size:.88rem;color:#bbb;text-decoration:line-through;margin-bottom:16px;}
+.qv-desc{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:24px;}
+.qv-viewers{
+  background:var(--gray);border-radius:6px;padding:8px 12px;
+  font-size:.75rem;color:var(--text);margin-bottom:18px;
+  display:flex;align-items:center;gap:6px;
+}
+.qv-viewers::before{content:'👁';font-size:.85rem;}
+
+/* =====================================================
+   TOAST NOTIFICATIONS
+===================================================== */
+.toast-wrap{position:fixed;bottom:100px;left:20px;z-index:1000;display:flex;flex-direction:column;gap:10px;}
+.toast{
+  background:#fff;border-left:4px solid var(--green);
+  border-radius:var(--radius);padding:12px 16px;
+  box-shadow:0 6px 24px rgba(0,0,0,.12);
+  font-size:.8rem;max-width:280px;
+  display:flex;align-items:flex-start;gap:10px;
+  animation:slideInToast .4s var(--ease);
+}
+.toast.hiding{animation:slideOutToast .3s var(--ease) forwards;}
+.toast-icon{font-size:1.1rem;flex-shrink:0;}
+.toast-name{font-weight:700;color:var(--black);margin-bottom:2px;}
+.toast-msg{color:var(--muted);font-size:.75rem;}
+@keyframes slideInToast{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOutToast{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-20px)}}
+
+/* =====================================================
+   SCROLL ANIMATIONS
+===================================================== */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* =====================================================
+   FLOATING BUTTONS
+===================================================== */
+.float-wa{
+  position:fixed;bottom:28px;right:28px;z-index:600;
+  background:var(--green);color:#fff;
+  width:58px;height:58px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.5);
+  animation:waGlow 2.5s infinite;transition:transform .2s;
+}
+.float-wa:hover{transform:scale(1.1);}
+.float-wa-tip{
+  position:absolute;right:66px;background:var(--black);color:#fff;
+  white-space:nowrap;padding:6px 12px;border-radius:6px;font-size:.75rem;font-weight:700;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.float-wa:hover .float-wa-tip{opacity:1;}
+@keyframes waGlow{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}
+  50%{box-shadow:0 4px 32px rgba(37,211,102,.8),0 0 0 10px rgba(37,211,102,.1)}
+}
+/* Back to top */
+.btt{
+  position:fixed;bottom:98px;right:28px;z-index:600;
+  width:46px;height:46px;cursor:pointer;
+  opacity:0;visibility:hidden;transition:all .3s;
+}
+.btt.show{opacity:1;visibility:visible;}
+.btt svg{width:46px;height:46px;}
+.btt-circle{fill:none;stroke:#eee;stroke-width:3;}
+.btt-prog{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:126;stroke-dashoffset:126;transition:stroke-dashoffset .1s;
+  transform:rotate(-90deg);transform-origin:50% 50%;
+}
+.btt-inner{
+  position:absolute;inset:0;background:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:4px;box-shadow:0 2px 12px rgba(0,0,0,.12);
+  font-size:.9rem;color:var(--black);font-weight:700;
+  transition:background .2s;
+}
+.btt:hover .btt-inner{background:var(--gold);}
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+.mob-menu{
+  position:fixed;inset:0;z-index:700;
+  transform:translateX(-100%);transition:transform .4s var(--ease);
+}
+.mob-menu.open{transform:translateX(0);}
+.mob-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);}
+.mob-panel{
+  position:absolute;top:0;left:0;bottom:0;width:min(320px,90vw);
+  background:#fff;overflow-y:auto;padding:24px 0;
+}
+.mob-close{
+  position:absolute;top:18px;right:18px;
+  font-size:1.2rem;cursor:pointer;color:#aaa;background:none;border:none;
+}
+.mob-logo{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;
+  padding:0 24px 20px;border-bottom:1px solid #f0f0f0;margin-bottom:8px;
+}
+.mob-logo span{color:var(--gold);}
+.mob-menu ul li a{
+  display:block;padding:13px 24px;font-size:.95rem;font-weight:600;
+  color:var(--black);border-bottom:1px solid #f7f7f7;
+  transition:all .2s;
+}
+.mob-menu ul li a:hover{color:var(--gold);padding-left:30px;}
+.mob-btns{padding:20px 24px;display:flex;flex-direction:column;gap:10px;}
+
+/* =====================================================
+   MOBILE BOTTOM NAV
+===================================================== */
+.mob-bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #eee;z-index:600;
+  padding:8px 0 12px;
+}
+.mob-nav-items{display:flex;justify-content:space-around;}
+.mob-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:.62rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.5px;cursor:pointer;
+  text-decoration:none;padding:4px 8px;transition:color .2s;
+}
+.mob-nav-item:hover,.mob-nav-item.active{color:var(--gold);}
+.mob-nav-icon{font-size:1.15rem;}
+
+/* =====================================================
+   STICKY FLASH DEAL
+===================================================== */
+.flash-deal{
+  position:fixed;bottom:80px;right:-340px;z-index:650;
+  background:#fff;border-left:4px solid var(--gold);
+  border-radius:var(--radius) 0 0 var(--radius);
+  padding:16px 20px;width:300px;
+  box-shadow:-4px 4px 24px rgba(0,0,0,.12);
+  transition:right .5s var(--ease);
+}
+.flash-deal.show{right:0;}
+.flash-tag{font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.flash-name{font-weight:700;font-size:.88rem;color:var(--black);margin-bottom:4px;}
+.flash-price{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;color:var(--black);}
+.flash-close-btn{
+  position:absolute;top:8px;right:10px;background:none;border:none;
+  font-size:.9rem;color:#aaa;cursor:pointer;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:1100px){.prod-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){
+  .banners-grid{grid-template-columns:1fr 1fr;}
+  .banners-grid .bnr:last-child{grid-column:1/-1;}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .mini-promos{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr 1fr;}
+  .zones-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .pick-card{grid-template-columns:1fr;}
+  .steps::before{display:none;}
+}
+@media(max-width:768px){
+  .nav-menu,.nav-search,.topbar-right{display:none;}
+  .hamburger{display:flex;}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .trust-sep{display:none;}
+  .trust-inner{gap:14px;}
+  .promo-img{display:none;}
+  .promo-left{max-width:100%;}
+  .news-sec{flex-direction:column;text-align:center;}
+  .news-form{max-width:100%;}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr;}
+  .mob-bottom-nav{display:block;}
+  body{padding-bottom:70px;}
+  .float-wa{bottom:88px;}
+  .btt{bottom:168px;}
+  .insta-row{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:520px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .mini-promos{grid-template-columns:1fr;}
+  .banners-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .zones-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .ft-top{grid-template-columns:1fr;}
+  .momo-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">SERAH<span>.</span></div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/260971544525" target="_blank" class="float-wa">
+  💬<span class="float-wa-tip">Order Now</span>
+</a>
+
+<!-- BACK TO TOP -->
+<div class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 46 46"><circle class="btt-circle" cx="23" cy="23" r="20"/><circle class="btt-prog" id="bttProg" cx="23" cy="23" r="20"/></svg>
+  <div class="btt-inner">↑</div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- FLASH DEAL -->
+<div class="flash-deal" id="flashDeal">
+  <button class="flash-close-btn" onclick="document.getElementById('flashDeal').classList.remove('show')">✕</button>
+  <div class="flash-tag">⚡ Flash Deal</div>
+  <div class="flash-name" id="flashName">Non-stick Cookware Set</div>
+  <div class="flash-price" id="flashPrice">K1,800 <span style="font-size:.8rem;color:#aaa;text-decoration:line-through;">K2,200</span></div>
+  <a href="https://wa.me/260971544525?text=Hi%20Serah!%20I%20saw%20the%20flash%20deal!" target="_blank"
+     style="display:block;margin-top:10px;background:var(--gold);color:var(--black);text-align:center;padding:8px;border-radius:6px;font-size:.78rem;font-weight:800;letter-spacing:1px;">
+    ORDER NOW →
+  </a>
+</div>
+
+<!-- QUICK ORDER PANEL -->
+<div class="qo-tab" onclick="toggleQO()">Quick Order</div>
+<div class="qo-panel" id="qoPanel">
+  <button class="qo-close" onclick="toggleQO()">✕</button>
+  <h3>Quick Order 💬</h3>
+  <p>Type what you want and we'll get back to you on WhatsApp instantly!</p>
+  <input class="qo-input" id="qoInput" type="text" placeholder="e.g. Pressure Cooker, Blender..."/>
+  <button class="btn-gold" style="width:100%;justify-content:center;" onclick="sendQO()">Send to WhatsApp →</button>
+  <div class="qo-or">— or —</div>
+  <div class="qo-call">📞 <a href="tel:+260971544525">0971 544 525</a> &nbsp;|&nbsp; <a href="tel:+260762491015">0762 491 015</a></div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>🛒 Your Order List</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your list is empty.<br/>Add items to enquire!</p></div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span class="cart-total-label">Total:</span>
+      <span class="cart-total-amount" id="cartTotal">K0</span>
+    </div>
+    <button class="btn-gold" style="width:100%;justify-content:center;border-radius:var(--radius);" onclick="sendCartWA()">
+      💬 Send Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-overlay" id="qvOverlay" onclick="closeQV(event)">
+  <div class="qv-modal">
+    <div class="qv-img"><img id="qvImg" src="" alt=""/></div>
+    <div class="qv-body" style="position:relative;">
+      <button class="qv-close" onclick="closeQV()">✕</button>
+      <div class="qv-stars">★★★★★</div>
+      <div class="qv-name" id="qvName"></div>
+      <div class="qv-price" id="qvPrice"></div>
+      <div class="qv-price-old" id="qvOld"></div>
+      <div class="qv-viewers" id="qvViewers"></div>
+      <div class="qv-desc">Quality kitchen product from Serah's Kitchen & Home Shop. Located at Baba Complex, Lusaka. Order via WhatsApp for fast delivery!</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a id="qvWA" href="#" target="_blank" class="btn-gold" style="flex:1;justify-content:center;">💬 Order on WhatsApp</a>
+        <button class="btn-outline" onclick="closeQV()" style="flex:1;justify-content:center;">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <div class="mob-overlay" onclick="closeMob()"></div>
+  <div class="mob-panel">
+    <button class="mob-close" onclick="closeMob()">✕</button>
+    <div class="mob-logo">SERAH<span>.</span></div>
+    <ul>
+      <li><a href="#" onclick="closeMob()">Home</a></li>
+      <li><a href="#shop" onclick="closeMob()">Shop</a></li>
+      <li><a href="#cookware" onclick="closeMob()">Cookware & Pots</a></li>
+      <li><a href="#appliances" onclick="closeMob()">Appliances</a></li>
+      <li><a href="#dining" onclick="closeMob()">Dining & Storage</a></li>
+      <li><a href="#organizers" onclick="closeMob()">Organizers</a></li>
+      <li><a href="#delivery" onclick="closeMob()">Delivery Zones</a></li>
+      <li><a href="#contact" onclick="closeMob()">Contact & Location</a></li>
+    </ul>
+    <div class="mob-btns">
+      <a href="https://wa.me/260971544525" target="_blank" class="btn-gold" style="justify-content:center;">💬 WhatsApp Order</a>
+      <a href="tel:+260971544525" class="btn-outline" style="justify-content:center;">📞 Call Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-greeting" id="greeting">🇿🇲 Mwabonwa! Welcome to SERAH.</div>
+  <div class="topbar-center">🚚 Delivery available across Lusaka &nbsp;|&nbsp; 🇿🇲 Zambia's Best Kitchen Store</div>
+  <div class="topbar-right">
+    <a href="tel:+260971544525">📞 0971 544 525</a>
+    <span class="topbar-sep">|</span>
+    <a href="https://wa.me/260971544525" target="_blank">💬 WhatsApp Order ↗</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="hamburger" onclick="openMob()"><span></span><span></span><span></span></div>
+  <a href="#" class="nav-logo">SERAH<span>.</span></a>
+  <ul class="nav-menu">
+    <li><a href="#" class="active">Home <span class="nav-arr">▾</span></a>
+      <div class="dropdown">
+        <a href="#">Homepage</a>
+        <a href="#shop">All Products</a>
+        <a href="#pick">Serah's Pick</a>
+      </div>
+    </li>
+    <li><a href="#shop">Shop <span class="nav-arr">▾</span></a>
+      <div class="dropdown">
+        <a href="#cookware">Cookware & Pots</a>
+        <a href="#appliances">Appliances</a>
+        <a href="#dining">Dining & Storage</a>
+        <a href="#organizers">Organizers</a>
+      </div>
+    </li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search products..." oninput="liveSearch(this.value)"/>
+  </div>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" onclick="toggleCart()" title="Order List">
+      🛒<span class="nav-badge" id="cartBadge">0</span>
+    </button>
+    <a href="https://wa.me/260971544525" target="_blank" class="nav-wa-btn">💬 Order Now</a>
+  </div>
+</nav>
+
+<!-- PROOF TICKER -->
+<div class="proof-ticker">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <div class="slides-wrap" id="slidesWrap">
+    <!-- SLIDE 1 -->
+    <div class="slide slide-1">
+      <div class="slide-content">
+        <div class="slide-eyebrow">Best Selling in Lusaka</div>
+        <h1>BEST SELLING<br/><em>IN THE</em><br/>KITCHEN</h1>
+        <div class="slide-sale">SALE UP TO 30% OFF</div>
+        <p class="slide-sub">Premium cookware, appliances & home essentials at Zambia's best prices. Order via WhatsApp today!</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn-primary">SHOP NOW →</a>
+          <a href="https://wa.me/260971544525" target="_blank" class="btn-outline">💬 WhatsApp Us</a>
+        </div>
+      </div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600&q=85&fit=crop&crop=center" alt="Kitchen Blender"/>
+    </div>
+    <!-- SLIDE 2 -->
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <div class="slide-eyebrow">⭐ Serah's Top Pick</div>
+        <h1>VERSATILE<br/><em>KITCHEN</em><br/>TOOLS</h1>
+        <div class="slide-sale">NEW ARRIVALS THIS WEEK</div>
+        <p class="slide-sub">From pressure cookers to stylish dinnerware — everything your kitchen deserves.</p>
+        <div class="hero-btns">
+          <a href="#cookware" class="btn-gold">SHOP COOKWARE →</a>
+          <a href="#delivery" class="btn-outline">📍 Delivery Zones</a>
+        </div>
+      </div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=85&fit=crop" alt="Cookware Set"/>
+    </div>
+    <!-- SLIDE 3 -->
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <div class="slide-eyebrow">🇿🇲 Lusaka's Most Loved</div>
+        <h1>ORGANISE<br/><em>YOUR</em><br/>HOME</h1>
+        <div class="slide-sale">PRICES FROM K40 — K4,000</div>
+        <p class="slide-sub">Racks, jars, dish organizers & more. Visit us at Baba Complex or order on WhatsApp!</p>
+        <div class="hero-btns">
+          <a href="#organizers" class="btn-primary">VIEW ALL →</a>
+          <a href="#contact" class="btn-outline">📍 Find Us</a>
+        </div>
+      </div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=600&q=85&fit=crop" alt="Kitchen Organization"/>
+    </div>
+  </div>
+  <div class="hero-arrow hero-prev" onclick="changeSlide(-1)">‹</div>
+  <div class="hero-arrow hero-next" onclick="changeSlide(1)">›</div>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- FEATURE BANNERS -->
+<div class="banners reveal">
+  <div class="banners-grid">
+    <div class="bnr" style="background:#e8eef8;" onclick="location.href='#appliances'">
+      <img src="https://images.unsplash.com/photo-1585515320310-259814833e62?w=500&q=80" alt="Blender" style="opacity:.55"/>
+      <div class="bnr-overlay"></div>
+      <div class="bnr-body">
+        <div class="bnr-label">Versatile</div>
+        <div class="bnr-title">Blenders &<br/>Grinders</div>
+        <div style="color:var(--gold);font-size:.7rem;font-weight:800;margin-top:2px;">NEW</div>
+        <a href="#appliances" class="bnr-link">Shop Now →</a>
+      </div>
+    </div>
+    <div class="bnr bnr-yellow" onclick="window.open('https://wa.me/260971544525?text=Hi!%20I%20want%20to%20know%20about%20your%20cooking%20deals','_blank')">
+      <div class="bnr-body">
+        <div class="bnr-label">This Week</div>
+        <div class="bnr-script">Cooking</div>
+        <div class="bnr-big-num">-20%</div>
+        <div style="font-size:.78rem;color:#555;margin-top:4px;">On selected cookware</div>
+        <a href="https://wa.me/260971544525" target="_blank" class="bnr-link">Order via WhatsApp →</a>
+      </div>
+    </div>
+    <div class="bnr" style="background:#1a1a1a;" onclick="location.href='#dining'">
+      <img src="https://images.unsplash.com/photo-1612196808214-b7e80f5e3994?w=500&q=80" alt="Kitchen Tools" style="opacity:.4"/>
+      <div class="bnr-overlay"></div>
+      <div class="bnr-body">
+        <div class="bnr-label">Trend</div>
+        <div class="bnr-title" style="color:#fff;">Kitchen</div>
+        <div class="bnr-title" style="color:var(--gold);">TOOLS</div>
+        <a href="#dining" class="bnr-link">View Collection →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust reveal">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon">🚚</span>
+      <div><div class="trust-title">Delivery Available</div><div class="trust-sub">Across Lusaka & surrounds</div></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">✅</span>
+      <div><div class="trust-title">Quality Guaranteed</div><div class="trust-sub">Every product carefully sourced</div></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">💬</span>
+      <div><div class="trust-title">WhatsApp Orders</div><div class="trust-sub">Fast response, easy ordering</div></div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <span class="trust-icon">📍</span>
+      <div><div class="trust-title">Baba Complex</div><div class="trust-sub">Lusaka — visit us in store</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="sec" id="shop">
+  <div class="sec-head reveal">
+    <h2>Choose Your Category</h2>
+    <div class="gold-line"></div>
+    <p>Browse our wide range of kitchen & home essentials</p>
+  </div>
+  <div class="cats reveal">
+    <a href="#cookware" class="cat-item"><div class="cat-ring">🥘</div><div class="cat-name">Cookware</div><div class="cat-count">12 items</div></a>
+    <a href="#appliances" class="cat-item"><div class="cat-ring">⚡</div><div class="cat-name">Appliances</div><div class="cat-count">9 items</div></a>
+    <a href="#dining" class="cat-item"><div class="cat-ring">🍽️</div><div class="cat-name">Dining</div><div class="cat-count">8 items</div></a>
+    <a href="#storage" class="cat-item"><div class="cat-ring">🫙</div><div class="cat-name">Storage</div><div class="cat-count">7 items</div></a>
+    <a href="#organizers" class="cat-item"><div class="cat-ring">🗄️</div><div class="cat-name">Organizers</div><div class="cat-count">6 items</div></a>
+    <a href="#pick" class="cat-item"><div class="cat-ring">⭐</div><div class="cat-name">Serah's Pick</div><div class="cat-count">This week</div></a>
+  </div>
+</section>
+
+<!-- LATEST / BESTSELLERS / FEATURED TABS -->
+<section class="sec sec-alt" id="cookware">
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'t1')">Latest Products</button>
+    <button class="tab-btn" onclick="switchTab(this,'t2')">Best Sellers</button>
+    <button class="tab-btn" onclick="switchTab(this,'t3')">Featured</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="panel on prod-grid" id="t1">
+    <!-- Products injected by JS -->
+  </div>
+  <!-- TAB 2 -->
+  <div class="panel prod-grid" id="t2"></div>
+  <!-- TAB 3 -->
+  <div class="panel prod-grid" id="t3"></div>
+</section>
+
+<!-- PROMO FULL BANNER -->
+<section class="promo-banner reveal" id="appliances">
+  <div class="promo-left">
+    <div class="promo-tag">Best Seller Product — Limited Time Offer</div>
+    <div class="promo-pct"><em>45%</em><br/>OFF</div>
+    <div class="promo-title">COOKWARE<br/>HOT DEALS</div>
+    <p class="promo-sub">Premium pots, non-stick sets and pressure cookers — Lusaka's best prices. Don't miss out, stock is limited!</p>
+    <a href="https://wa.me/260971544525?text=Hi%20Serah!%20I%20want%20to%20know%20about%20your%20cookware%20deals" target="_blank" class="btn-primary">SHOP NOW →</a>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">07</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">14</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">32</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+  </div>
+  <img class="promo-img" src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=700&q=85&fit=crop" alt="Cookware"/>
+</section>
+
+<!-- MINI PROMOS -->
+<div class="mini-promos">
+  <div class="mini-p reveal" onclick="location.href='https://wa.me/260971544525?text=Hi!%20Tell%20me%20about%20your%20infrared%20cooker'">
+    <span class="mini-icon">🔥</span>
+    <div>
+      <div class="mini-label">Flash Deal</div>
+      <div class="mini-title">Infrared Cooker</div>
+      <div class="mini-sub">Smart Kitchen Bx540 — 1-plate K900 | 2-plate K2,500</div>
+    </div>
+  </div>
+  <div class="mini-p reveal" onclick="location.href='#dining'" style="transition-delay:.1s">
+    <span class="mini-icon">🍽️</span>
+    <div>
+      <div class="mini-label">Dining Sets</div>
+      <div class="mini-title">Style Your Table</div>
+      <div class="mini-sub">Black, blue & white dinnerware — from K450</div>
+    </div>
+  </div>
+  <div class="mini-p reveal" onclick="location.href='#organizers'" style="transition-delay:.2s">
+    <span class="mini-icon">📦</span>
+    <div>
+      <div class="mini-label">Storage</div>
+      <div class="mini-title">Get Organised</div>
+      <div class="mini-sub">Jars, racks, egg holders — from K40 each</div>
+    </div>
+  </div>
+</div>
+
+<!-- MORE PRODUCTS -->
+<section class="sec" id="dining">
+  <div class="sec-head reveal">
+    <h2>Dining, Storage & Tableware</h2>
+    <div class="gold-line"></div>
+    <p>Beautiful tableware and smart storage for your home</p>
+  </div>
+  <div class="prod-grid" id="diningGrid"></div>
+</section>
+
+<section class="sec sec-alt" id="organizers">
+  <div class="sec-head reveal">
+    <h2>Organizers & Home Racks</h2>
+    <div class="gold-line"></div>
+    <p>Smart storage solutions for every room</p>
+  </div>
+  <div class="prod-grid" id="organizersGrid"></div>
+</section>
+
+<!-- DELIVERY ZONES -->
+<section class="zones-sec" id="delivery">
+  <div class="sec-head reveal">
+    <h2>Delivery Zones — Lusaka</h2>
+    <div class="gold-line" style="background:#444;"></div>
+    <p>We deliver right to your door across Lusaka</p>
+  </div>
+  <div class="zones-grid reveal">
+    <div class="zone-card zone-free">
+      <div class="zone-dot"></div>
+      <div class="zone-price">FREE</div>
+      <div style="font-size:.78rem;color:#888;font-weight:700;margin-bottom:6px;">Delivery</div>
+      <div class="zone-areas">Baba Complex area<br/>& immediate surrounds</div>
+    </div>
+    <div class="zone-card zone-30">
+      <div class="zone-dot"></div>
+      <div class="zone-price">K30</div>
+      <div style="font-size:.78rem;color:#888;font-weight:700;margin-bottom:6px;">Delivery Fee</div>
+      <div class="zone-areas">Chilenje · Kabulonga<br/>Northmead · Woodlands</div>
+    </div>
+    <div class="zone-card zone-50">
+      <div class="zone-dot"></div>
+      <div class="zone-price">K50</div>
+      <div style="font-size:.78rem;color:#888;font-weight:700;margin-bottom:6px;">Delivery Fee</div>
+      <div class="zone-areas">Makeni · Roma<br/>Ibex Hill · Chelstone</div>
+    </div>
+    <div class="zone-card zone-call">
+      <div class="zone-dot"></div>
+      <div class="zone-price">CALL</div>
+      <div style="font-size:.78rem;color:#888;font-weight:700;margin-bottom:6px;">For Quote</div>
+      <div class="zone-areas">Outside Lusaka<br/><a href="tel:+260971544525" style="color:var(--red);font-weight:700;">0971 544 525</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE MONEY -->
+<section class="momo-sec" id="payment">
+  <div class="sec-head reveal">
+    <h2>Pay via Mobile Money</h2>
+    <div class="gold-line"></div>
+    <p>Send payment then WhatsApp your receipt & delivery address</p>
+  </div>
+  <div class="momo-grid reveal">
+    <div class="momo-card momo-airtel" onclick="window.open('https://wa.me/260971544525?text=I%20want%20to%20pay%20via%20Airtel%20Money','_blank')">
+      <div class="momo-logo">AIRTEL MONEY</div>
+      <div class="momo-num">0971 544 525</div>
+      <div class="momo-sub">Send payment to this number</div>
+      <button class="momo-btn">Pay via Airtel →</button>
+    </div>
+    <div class="momo-card momo-mtn" onclick="window.open('https://wa.me/260971544525?text=I%20want%20to%20pay%20via%20MTN%20MoMo','_blank')">
+      <div class="momo-logo">MTN MoMo</div>
+      <div class="momo-num">0762 491 015</div>
+      <div class="momo-sub">Send payment to this number</div>
+      <button class="momo-btn">Pay via MTN →</button>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:.82rem;color:var(--muted);">
+    After payment, WhatsApp your receipt + delivery address to <a href="https://wa.me/260971544525" target="_blank" style="color:var(--gold-dark);font-weight:700;">0971 544 525</a>
+  </p>
+</section>
+
+<!-- STATS -->
+<section class="stats-sec" id="about">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="50">0</div>
+      <div style="color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;">+</div>
+      <div class="stat-label">Products Available</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.1s">
+      <div class="stat-num" data-target="4800">0</div>
+      <div style="color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;">+</div>
+      <div class="stat-label">Social Followers</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.2s">
+      <div class="stat-num" data-target="500">0</div>
+      <div style="color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;">+</div>
+      <div class="stat-label">Happy Customers</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.3s">
+      <div class="stat-num" data-target="100">0</div>
+      <div style="color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;">%</div>
+      <div class="stat-label">Quality Guaranteed</div>
+      <div class="stat-divider"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="how-sec">
+  <div class="sec-head reveal">
+    <h2>How to Order</h2>
+    <div class="gold-line"></div>
+    <p>Ordering from Serah's Kitchen is simple and fast!</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Browse Products</div>
+      <div class="step-text">Browse our full range of kitchen & home products on this website or our Facebook & TikTok pages.</div>
+    </div>
+    <div class="step reveal" style="transition-delay:.15s">
+      <div class="step-num">2</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">WhatsApp Us</div>
+      <div class="step-text">Send us a WhatsApp message with the product name. We'll confirm availability and price instantly.</div>
+    </div>
+    <div class="step reveal" style="transition-delay:.3s">
+      <div class="step-num">3</div>
+      <div class="step-icon">🚚</div>
+      <div class="step-title">We Deliver!</div>
+      <div class="step-text">Pay via mobile money or cash. We deliver to your door across Lusaka — fast and reliable!</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERAH'S PICK -->
+<section class="pick-sec reveal" id="pick">
+  <div class="sec-head" style="margin-bottom:36px;">
+    <h2 style="color:#fff;">⭐ Serah's Pick of the Week</h2>
+    <div class="gold-line"></div>
+    <p style="color:#888;">Hand-picked by Serah herself — this week's most loved product</p>
+  </div>
+  <div class="pick-card">
+    <div class="pick-img">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Serah's Pick"/>
+    </div>
+    <div class="pick-body">
+      <div class="pick-badge">⭐ Serah's Pick</div>
+      <div class="pick-name">Non-stick Cookware Set</div>
+      <p class="pick-note">"This week I'm absolutely loving this set — the quality is exceptional and the price is unbeatable in Lusaka. Perfect for any home!"</p>
+      <div class="pick-price">K1,800 <span style="font-size:.9rem;color:#555;text-decoration:line-through;font-size:.9rem;">K2,200</span></div>
+      <a href="https://wa.me/260971544525?text=Hi%20Serah!%20I%20want%20to%20order%20your%20Pick%20of%20the%20Week%20-%20Non-stick%20Cookware%20Set" target="_blank" class="btn-gold" style="justify-content:center;">
+        💬 Order This Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testi">
+  <div class="sec-head reveal">
+    <h2>Our Customers' Happiness</h2>
+    <div class="gold-line"></div>
+    <p>What Lusaka customers are saying about Serah's Kitchen</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best kitchen shop in Lusaka! Amazing quality products and Serah responds on WhatsApp so fast. I got my cookware set the same day. Will definitely order again!"</p>
+      <div class="testi-author"><div class="testi-ava">BM</div><div><div class="testi-name">Brenda Mwale</div><div class="testi-loc">📍 Chilenje, Lusaka</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I ordered the over-sink dish rack and it completely transformed my kitchen! Great prices, honest seller, and delivery was super fast. Highly recommended!"</p>
+      <div class="testi-author"><div class="testi-ava">CK</div><div><div class="testi-name">Chanda Kabwe</div><div class="testi-loc">📍 Kabulonga, Lusaka</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My Kenwood blender from Serah's shop is still working perfectly after 8 months! She always has the latest trending kitchen items. This is genuinely my favourite shop!"</p>
+      <div class="testi-author"><div class="testi-ava">TN</div><div><div class="testi-name">Thandiwe Njobvu</div><div class="testi-loc">📍 Northmead, Lusaka</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STRIP -->
+<section class="social-sec">
+  <h2>Follow @serah.mpundu</h2>
+  <p>Follow on TikTok & Facebook for daily deals, new arrivals and kitchen inspiration!</p>
+  <div class="insta-row">
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1585515320310-259814833e62?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1612196808214-b7e80f5e3994?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=300&q=70" alt=""/><div class="insta-ov">📸</div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="news-sec">
+  <div class="news-text">
+    <h2>GET DEALS FIRST! 🇿🇲</h2>
+    <p>Send your WhatsApp number — be first to know about new stock & special offers</p>
+  </div>
+  <div class="news-form">
+    <input class="news-input" type="text" placeholder="Your WhatsApp e.g. 097XXXXXXX"/>
+    <button class="news-btn" onclick="window.open('https://wa.me/260971544525','_blank')">SUBSCRIBE →</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">SERAH<span>.</span></div>
+      <p class="ft-desc">Lusaka's most loved kitchen & home shop. Quality products at the best prices — order easily via WhatsApp anytime.</p>
+      <div class="ft-socials">
+        <a href="https://wa.me/260971544525" target="_blank" class="ft-soc">💬</a>
+        <a href="#" class="ft-soc">📘</a>
+        <a href="#" class="ft-soc">🎵</a>
+        <a href="#" class="ft-soc">📸</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">🏠 Home</a></li>
+        <li><a href="#shop">🛒 Shop</a></li>
+        <li><a href="#delivery">🚚 Delivery Zones</a></li>
+        <li><a href="#about">ℹ️ About Us</a></li>
+        <li><a href="#contact">📞 Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#cookware">🥘 Cookware & Pots</a></li>
+        <li><a href="#appliances">⚡ Appliances</a></li>
+        <li><a href="#dining">🍽️ Dining & Storage</a></li>
+        <li><a href="#organizers">🗄️ Organizers</a></li>
+        <li><a href="#pick">⭐ Serah's Pick</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contact Us</h4>
+      <div class="ft-contact-row"><span class="ft-ci">📍</span><span class="ft-ct">Baba Complex, Lusaka, Zambia</span></div>
+      <div class="ft-contact-row"><span class="ft-ci">📞</span><span class="ft-ct"><a href="tel:+260971544525" style="color:#888;">0971 544 525</a></span></div>
+      <div class="ft-contact-row"><span class="ft-ci">📱</span><span class="ft-ct"><a href="tel:+260762491015" style="color:#888;">0762 491 015</a></span></div>
+      <div class="ft-contact-row"><span class="ft-ci">💬</span><span class="ft-ct"><a href="https://wa.me/260971544525" target="_blank" style="color:var(--gold);">WhatsApp Orders</a></span></div>
+      <div class="ft-contact-row"><span class="ft-ci">🕐</span><span class="ft-ct">Mon–Sat: 08:00–18:00<br/>Sun: 09:00–14:00</span></div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p class="ft-copy">© 2025 SERAH. Kitchen & Home Shop — Baba Complex, Lusaka, Zambia. All Rights Reserved.</p>
+    <div class="ft-pays">
+      <span class="ft-pay">AIRTEL MONEY</span>
+      <span class="ft-pay">MTN MOMO</span>
+      <span class="ft-pay">ZANACO</span>
+      <span class="ft-pay">CASH</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mob-bottom-nav">
+  <div class="mob-nav-items">
+    <a href="#" class="mob-nav-item active"><span class="mob-nav-icon">🏠</span>Home</a>
+    <a href="#shop" class="mob-nav-item"><span class="mob-nav-icon">🛒</span>Shop</a>
+    <a href="#" class="mob-nav-item" onclick="document.getElementById('searchInput').focus();return false;"><span class="mob-nav-icon">🔍</span>Search</a>
+    <a href="https://wa.me/260971544525" target="_blank" class="mob-nav-item"><span class="mob-nav-icon">💬</span>Order</a>
+    <a href="#" class="mob-nav-item" onclick="openMob();return false;"><span class="mob-nav-icon">☰</span>Menu</a>
+  </div>
+</div>
+
+<!-- =====================================================
+   JAVASCRIPT
+===================================================== -->
+<script>
+// ── PRODUCT DATA ──────────────────────────────────────
+const products = [
+  {id:1,name:'Stainless Steel Pressure Cooker',price:500,old:650,flag:'hot',stars:5,cat:'cookware',img:'https://images.unsplash.com/photo-1585515320310-259814833e62?w=400&q=80',stock:true},
+  {id:2,name:'Kenwood High-Power Blender',price:1250,old:1500,flag:'sale',stars:5,cat:'appliances',img:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&q=80'},
+  {id:3,name:'Electric Food Chopper / Grinder',price:350,old:null,flag:'new',stars:4,cat:'appliances',img:'https://images.unsplash.com/photo-1606318621816-f3cc5c5cd36f?w=400&q=80'},
+  {id:4,name:'Non-stick Cookware Set (Full)',price:1800,old:2200,flag:'hot',stars:5,cat:'cookware',img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80',stock:true},
+  {id:5,name:'Stainless Steel Pot Set (5pcs)',price:650,old:null,flag:null,stars:5,cat:'cookware',img:'https://images.unsplash.com/photo-1612196808214-b7e80f5e3994?w=400&q=80'},
+  {id:6,name:'Casserole / Food Warmer Set',price:850,old:950,flag:'sale',stars:4,cat:'cookware',img:'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80'},
+  {id:7,name:'Black Dinnerware Set (16pcs)',price:500,old:null,flag:'hot',stars:5,cat:'dining',img:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&q=80'},
+  {id:8,name:'Egg Roller / Auto Dispenser',price:250,old:null,flag:'new',stars:5,cat:'storage',img:'https://images.unsplash.com/photo-1563293958-2e0c5c29e51c?w=400&q=80'},
+  {id:9,name:'Over-Sink 2-Tier Dish Rack',price:1000,old:null,flag:'hot',stars:5,cat:'organizers',img:'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=400&q=80',stock:true},
+  {id:10,name:'Centrifugal Juicer Machine',price:850,old:1000,flag:'sale',stars:5,cat:'appliances',img:'https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=400&q=80'},
+  {id:11,name:'Professional Knife Set (7pcs)',price:550,old:null,flag:null,stars:5,cat:'dining',img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80'},
+  {id:12,name:'Sandwich / Waffle Maker',price:350,old:null,flag:'hot',stars:4,cat:'appliances',img:'https://images.unsplash.com/photo-1601918774946-25832a4be0d6?w=400&q=80'},
+  {id:13,name:'Blue Dinnerware Set',price:500,old:null,flag:null,stars:5,cat:'dining',img:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80'},
+  {id:14,name:'Rotating Spice Rack (12 Jars)',price:600,old:null,flag:'new',stars:4,cat:'storage',img:'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400&q=80'},
+  {id:15,name:'Silver Crest Rice Cooker',price:750,old:850,flag:'sale',stars:5,cat:'appliances',img:'https://images.unsplash.com/photo-1593618998160-e34014e67546?w=400&q=80'},
+  {id:16,name:'Over-Toilet Bathroom Shelf (4-tier)',price:450,old:null,flag:'new',stars:5,cat:'organizers',img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=80'},
+  {id:17,name:'Glass Storage Jar Set',price:250,old:null,flag:null,stars:5,cat:'storage',img:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&q=80'},
+  {id:18,name:'Lundbests Thermos Flask',price:200,old:null,flag:null,stars:4,cat:'dining',img:'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&q=80'},
+  {id:19,name:'Stainless Electric Kettle 1.8L',price:350,old:null,flag:null,stars:4,cat:'appliances',img:'https://images.unsplash.com/photo-1622484211810-5601ad37b6de?w=400&q=80'},
+  {id:20,name:'Grain / Cereal Dispenser',price:750,old:null,flag:'new',stars:4,cat:'storage',img:'https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=400&q=80'},
+];
+
+// Viewer counts
+const viewers={};
+products.forEach(p=>{viewers[p.id]=Math.floor(Math.random()*10)+3;});
+setInterval(()=>{products.forEach(p=>{viewers[p.id]=Math.floor(Math.random()*10)+3;});updateViewerCounts();},20000);
+function updateViewerCounts(){
+  document.querySelectorAll('[data-vid]').forEach(el=>{
+    const vid=el.dataset.vid;
+    if(viewers[vid])el.textContent=`👁 ${viewers[vid]} people viewing this`;
+  });
+}
+
+// Cart state
+let cart=[];
+
+function makeCard(p){
+  const flagHtml=p.flag?`<span class="prod-flag flag-${p.flag}">${p.flag==='hot'?'HOT':p.flag==='new'?'NEW':p.flag==='sale'?'SALE':''}</span>`:'';
+  const stockHtml=p.stock?`<div class="prod-stock">Only 3 left!</div>`:'';
+  const oldHtml=p.old?`<span class="price-old">K${p.old.toLocaleString()}</span>`:'';
+  const stars='★'.repeat(p.stars)+'☆'.repeat(5-p.stars);
+  return `<div class="prod-card" data-name="${p.name}" data-price="${p.price}" data-cat="${p.cat}" data-id="${p.id}">
+    <div class="prod-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${flagHtml}${stockHtml}
+      <div class="prod-actions">
+        <div class="prod-act" onclick="openQV(${p.id})" title="Quick View">👁</div>
+        <div class="prod-act" onclick="shareProduct(${p.id})" title="Share">↗</div>
+        <div class="prod-act checkavail" onclick="checkAvail('${p.name.replace(/'/g,'')}')" title="Check Availability">❓</div>
+      </div>
+      <div class="prod-viewers" data-vid="${p.id}">👁 ${viewers[p.id]} people viewing this</div>
+      <a href="https://wa.me/260971544525?text=Hi%20Serah!%20I%20want%20to%20order%20${encodeURIComponent(p.name)}%20K${p.price}" target="_blank" class="prod-view-bar" onclick="event.stopPropagation()">💬 Order on WhatsApp</a>
+    </div>
+    <div class="prod-info">
+      <div class="prod-stars">${stars} <span>(${Math.floor(Math.random()*30)+8})</span></div>
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-price">
+        <span class="price-now">K${p.price.toLocaleString()}</span>${oldHtml}
+        <button class="prod-wishlist" onclick="toggleWishlist(this,event)" title="Wishlist">🤍</button>
+      </div>
+    </div>
+    <a href="https://wa.me/260971544525?text=Hi%20Serah!%20I%20want%20to%20order%20${encodeURIComponent(p.name)}%20K${p.price}" target="_blank" class="prod-wa" onclick="event.stopPropagation()">💬 Order on WhatsApp</a>
+  </div>`;
+}
+
+function renderProducts(){
+  const t1=document.getElementById('t1');
+  const t2=document.getElementById('t2');
+  const t3=document.getElementById('t3');
+  const dg=document.getElementById('diningGrid');
+  const og=document.getElementById('organizersGrid');
+  // Tab 1: latest 8
+  t1.innerHTML=products.slice(0,8).map(makeCard).join('');
+  // Tab 2: hot items
+  t2.innerHTML=products.filter(p=>p.flag==='hot'||p.flag==='sale').slice(0,8).map(makeCard).join('');
+  // Tab 3: new items
+  t3.innerHTML=products.filter(p=>p.flag==='new'||!p.flag).slice(0,8).map(makeCard).join('');
+  // Dining grid
+  dg.innerHTML=products.filter(p=>p.cat==='dining'||p.cat==='storage').map(makeCard).join('');
+  // Organizers grid
+  og.innerHTML=products.filter(p=>p.cat==='organizers').map(makeCard).join('');
+}
+renderProducts();
+
+// ── QUICK VIEW ──────────────────────────────────────
+function openQV(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('qvImg').src=p.img;
+  document.getElementById('qvName').textContent=p.name;
+  document.getElementById('qvPrice').textContent=`K${p.price.toLocaleString()}`;
+  document.getElementById('qvOld').textContent=p.old?`Was K${p.old.toLocaleString()}`:'';
+  document.getElementById('qvViewers').textContent=`${viewers[p.id]} people are viewing this right now`;
+  document.getElementById('qvWA').href=`https://wa.me/260971544525?text=Hi%20Serah!%20I%20want%20to%20order%20${encodeURIComponent(p.name)}%20K${p.price}`;
+  document.getElementById('qvOverlay').classList.add('open');
+}
+function closeQV(e){
+  if(!e||e.target===document.getElementById('qvOverlay')||e.type==='click'){
+    document.getElementById('qvOverlay').classList.remove('open');
+  }
+}
+
+// ── CART ───────────────────────────────────────────
+function addToCart(id,name,price){
+  const ex=cart.find(c=>c.id===id);
+  if(ex){ex.qty++;}else{cart.push({id,name,price,qty:1});}
+  updateCartUI();
+  showToast('🛒',name,`Added to your order list — K${price}`);
+}
+function updateCartUI(){
+  document.getElementById('cartBadge').textContent=cart.reduce((a,c)=>a+c.qty,0);
+  const items=document.getElementById('cartItems');
+  if(cart.length===0){
+    items.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your list is empty.<br/>Add items to enquire!</p></div>';
+    document.getElementById('cartTotal').textContent='K0';
+    return;
+  }
+  items.innerHTML=cart.map(c=>`
+    <div class="cart-item">
+      <div class="cart-item-img">🛒</div>
+      <div style="flex:1;">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">K${(c.price*c.qty).toLocaleString()}</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+        </div>
+      </div>
+      <span class="cart-item-del" onclick="removeCart(${c.id})">🗑️</span>
+    </div>`).join('');
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('cartTotal').textContent=`K${total.toLocaleString()}`;
+}
+function changeQty(id,delta){
+  const item=cart.find(c=>c.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)cart=cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+function removeCart(id){cart=cart.filter(c=>c.id!==id);updateCartUI();}
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+function sendCartWA(){
+  if(cart.length===0)return;
+  let msg='Hi Serah! I would like to order:\n\n';
+  cart.forEach(c=>{msg+=`• ${c.name} x${c.qty} = K${(c.price*c.qty).toLocaleString()}\n`;});
+  msg+=`\nTotal: K${cart.reduce((a,c)=>a+c.price*c.qty,0).toLocaleString()}\n\nPlease confirm availability and delivery!`;
+  window.open(`https://wa.me/260971544525?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ── WISHLIST ────────────────────────────────────────
+function toggleWishlist(btn, e){
+  e.stopPropagation();e.preventDefault();
+  btn.classList.toggle('liked');
+  btn.textContent=btn.classList.contains('liked')?'❤️':'🤍';
+}
+
+// ── CHECK AVAILABILITY ──────────────────────────────
+function checkAvail(name){
+  window.open(`https://wa.me/260971544525?text=Hi%20Serah!%20Is%20${encodeURIComponent(name)}%20available%3F%20How%20much%20is%20it%3F`,'_blank');
+}
+// ── SHARE ──────────────────────────────────────────
+function shareProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const msg=`Check this out from Serah's Kitchen in Lusaka! 🇿🇲\n${p.name} for only K${p.price.toLocaleString()} 💛\nOrder on WhatsApp: https://wa.me/260971544525`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ── SEARCH ──────────────────────────────────────────
+function liveSearch(q){
+  const val=q.toLowerCase().trim();
+  document.querySelectorAll('.prod-card').forEach(card=>{
+    const name=card.dataset.name.toLowerCase();
+    card.style.display=(!val||name.includes(val))?'':'none';
+  });
+}
+
+// ── TABS ────────────────────────────────────────────
+function switchTab(btn,id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+// ── HERO SLIDER ──────────────────────────────────────
+let slide=0,autoSlide;
+const totalSlides=3;
+function changeSlide(d){slide=(slide+d+totalSlides)%totalSlides;applySlide();resetAuto();}
+function goSlide(n){slide=n;applySlide();resetAuto();}
+function applySlide(){
+  document.getElementById('slidesWrap').style.transform=`translateX(-${slide*100}%)`;
+  document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===slide));
+}
+function resetAuto(){clearInterval(autoSlide);autoSlide=setInterval(()=>changeSlide(1),5500);}
+resetAuto();
+
+// ── COUNTDOWN ────────────────────────────────────────
+(function(){
+  const end=new Date(Date.now()+7*24*3600*1000+14*3600*1000+32*60*1000);
+  setInterval(()=>{
+    const diff=end-Date.now();
+    if(diff<=0)return;
+    const d=Math.floor(diff/86400000),
+          h=Math.floor((diff%86400000)/3600000),
+          m=Math.floor((diff%3600000)/60000),
+          s=Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  },1000);
+})();
+
+// ── GREETING ROTATOR ────────────────────────────────
+(function(){
+  const greetings=['🇿🇲 Mwabonwa! Welcome to SERAH.','🇿🇲 Moni! Welcome to SERAH.','🇿🇲 Salibonani! Welcome to SERAH.','🇿🇲 Welcome — Lusaka\'s Most Loved Kitchen Store!'];
+  let gi=0;
+  setInterval(()=>{
+    gi=(gi+1)%greetings.length;
+    const el=document.getElementById('greeting');
+    el.style.opacity='0';
+    setTimeout(()=>{el.textContent=greetings[gi];el.style.opacity='1';},400);
+  },3500);
+})();
+
+// ── PROOF TICKER ────────────────────────────────────
+(function(){
+  const proofs=[
+    'Mutinta from Chilenje ordered a Pressure Cooker · 2 hours ago',
+    'Bwalya from Northmead ordered a Kenwood Blender · 45 mins ago',
+    'Chanda from Kabulonga ordered a Dish Rack · just now',
+    'Grace from Woodlands ordered a Dinnerware Set · 1 hour ago',
+    'Mulenga from Roma ordered a Rice Cooker · 30 mins ago',
+    'Thandiwe from Ibex Hill ordered a Knife Set · 3 hours ago',
+    'Monde from Chelstone ordered an Egg Dispenser · 20 mins ago',
+    'Lombe from Makeni ordered a Spice Rack · 1.5 hours ago',
+    'Natasha from Longacres ordered a Sandwich Maker · just now',
+    'Zombe from Emmasdale ordered a Casserole Set · 4 hours ago',
+  ];
+  const doubled=[...proofs,...proofs];
+  const ticker=document.getElementById('ticker');
+  ticker.innerHTML=doubled.map(p=>`<span class="ticker-item">${p}</span>`).join('');
+})();
+
+// ── TOAST NOTIFICATIONS ──────────────────────────────
+const toastData=[
+  {name:'Mutinta',area:'Chilenje',item:'Pressure Cooker'},
+  {name:'Bwalya',area:'Northmead',item:'Kenwood Blender'},
+  {name:'Chanda',area:'Kabulonga',item:'Dish Rack'},
+  {name:'Grace',area:'Woodlands',item:'Dinnerware Set'},
+  {name:'Mulenga',area:'Roma',item:'Rice Cooker'},
+  {name:'Thandiwe',area:'Ibex Hill',item:'Knife Set'},
+  {name:'Monde',area:'Chelstone',item:'Egg Dispenser'},
+  {name:'Lombe',area:'Makeni',item:'Spice Rack'},
+];
+let ti=0;
+function showToast(icon,name,msg){
+  const wrap=document.getElementById('toastWrap');
+  const div=document.createElement('div');
+  div.className='toast';
+  div.innerHTML=`<span class="toast-icon">${icon}</span><div><div class="toast-name">${name}</div><div class="toast-msg">${msg}</div></div>`;
+  wrap.appendChild(div);
+  setTimeout(()=>{div.classList.add('hiding');setTimeout(()=>div.remove(),400);},4000);
+}
+function autoToast(){
+  const d=toastData[ti%toastData.length];
+  showToast('🇿🇲',`${d.name} from ${d.area}`,`just ordered the ${d.item}! ✓`);
+  ti++;
+}
+setTimeout(()=>{autoToast();setInterval(autoToast,75000+Math.random()*30000);},8000);
+
+// ── FLASH DEAL ───────────────────────────────────────
+const flashes=[
+  {name:'Non-stick Cookware Set',price:'K1,800',old:'K2,200'},
+  {name:'Kenwood Blender',price:'K1,250',old:'K1,500'},
+  {name:'Over-Sink Dish Rack',price:'K1,000',old:'K1,200'},
+];
+let fi=0;
+function showFlash(){
+  const f=flashes[fi%flashes.length];fi++;
+  document.getElementById('flashName').textContent=f.name;
+  document.getElementById('flashPrice').innerHTML=`${f.price} <span style="font-size:.8rem;color:#aaa;text-decoration:line-through;">${f.old}</span>`;
+  document.getElementById('flashDeal').classList.add('show');
+  setTimeout(()=>document.getElementById('flashDeal').classList.remove('show'),8000);
+}
+setTimeout(()=>{showFlash();setInterval(showFlash,120000);},25000);
+
+// ── SCROLL ANIMATIONS ────────────────────────────────
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.sec-head').forEach(el=>revealObs.observe(el));
+
+// ── STATS COUNTER ────────────────────────────────────
+const counterObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=+el.dataset.target;
+      let current=0;
+      const step=target/60;
+      const timer=setInterval(()=>{
+        current=Math.min(current+step,target);
+        el.textContent=Math.floor(current).toLocaleString();
+        if(current>=target)clearInterval(timer);
+      },25);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-num[data-target]').forEach(el=>counterObs.observe(el));
+
+// ── GOLD LINE ANIMATION ──────────────────────────────
+const lineObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.5});
+document.querySelectorAll('.sec-head').forEach(el=>lineObs.observe(el));
+
+// ── NAVBAR SCROLL ────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  const btt=document.getElementById('btt');
+  const scroll=window.scrollY;
+  nav.classList.toggle('scrolled',scroll>80);
+  btt.classList.toggle('show',scroll>400);
+  // Progress ring
+  const prog=document.getElementById('bttProg');
+  const pct=(scroll/(document.documentElement.scrollHeight-window.innerHeight))*126;
+  prog.style.strokeDashoffset=126-Math.min(pct,126);
+});
+
+// ── CURSOR ───────────────────────────────────────────
+const dot=document.getElementById('cursor-dot');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+function animCursor(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('button,a,.prod-card,.cat-item,.bnr,.mini-p').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-expand'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-expand'));
+});
+
+// ── QUICK ORDER PANEL ────────────────────────────────
+function toggleQO(){document.getElementById('qoPanel').classList.toggle('open');}
+function sendQO(){
+  const val=document.getElementById('qoInput').value.trim();
+  if(!val)return;
+  window.open(`https://wa.me/260971544525?text=Hi%20Serah!%20I%20would%20like%20to%20order%3A%20${encodeURIComponent(val)}`,'_blank');
+}
+
+// ── MOBILE MENU ───────────────────────────────────────
+function openMob(){document.getElementById('mobMenu').classList.add('open');}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open');}
+
+// ── PRELOADER ────────────────────────────────────────
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),2200);
+});
+
+// ── RIPPLE EFFECT ────────────────────────────────────
+document.querySelectorAll('.btn-primary,.btn-gold,.btn-outline').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    const r=document.createElement('span');
+    const rect=btn.getBoundingClientRect();
+    r.style.cssText=`position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5);left:${e.clientX-rect.left}px;top:${e.clientY-rect.top}px;animation:ripple .5s linear;pointer-events:none;`;
+    btn.style.position='relative';btn.style.overflow='hidden';
+    btn.appendChild(r);setTimeout(()=>r.remove(),500);
+  });
+});
+
+// ── TOUCH SWIPE ON HERO ──────────────────────────────
+let tsx=0;
+const heroEl=document.querySelector('.hero');
+heroEl.addEventListener('touchstart',e=>{tsx=e.touches[0].clientX;},{passive:true});
+heroEl.addEventListener('touchend',e=>{
+  const diff=tsx-e.changedTouches[0].clientX;
+  if(Math.abs(diff)>50)changeSlide(diff>0?1:-1);
+});
+
+// Add ripple CSS
+const st=document.createElement('style');
+st.textContent='@keyframes ripple{from{transform:scale(0);opacity:1}to{transform:scale(60);opacity:0}}';
+document.head.appendChild(st);
+</script>
+</body>
+</html>
